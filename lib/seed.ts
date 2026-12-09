@@ -1,4 +1,4 @@
-import type Database from "better-sqlite3";
+import type { Db } from "./sqlite";
 import { hashPassword } from "./password";
 
 /* ------------------------------------------------------------------ */
@@ -502,7 +502,7 @@ function sqlDate(d: Date) {
   return d.toISOString().slice(0, 19).replace("T", " ");
 }
 
-export function seedDatabase(db: Database.Database) {
+export function seedDatabase(db: Db) {
   const rand = rng(2908);
   const pick = <T,>(arr: readonly T[]) => arr[Math.floor(rand() * arr.length)];
 

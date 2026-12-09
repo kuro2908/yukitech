@@ -28,7 +28,7 @@ export type OrderHistory = { id: number; status: string; note: string | null; cr
 
 export function loadOrder(where: { code?: string; id?: number }) {
   const db = getDb();
-  const order = db.prepare(`SELECT * FROM orders WHERE ${where.code ? "code = ?" : "id = ?"}`).get(where.code ?? where.id) as Order | undefined;
+  const order = db.prepare(`SELECT * FROM orders WHERE ${where.code ? "code = ?" : "id = ?"}`).get(where.code ?? where.id ?? null) as Order | undefined;
   if (!order) return null;
   const items = db
     .prepare("SELECT oi.*, p.slug FROM order_items oi LEFT JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ?")

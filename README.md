@@ -4,14 +4,12 @@ Website bán chuột, bàn phím cơ, tai nghe và màn hình, kèm **công cụ
 Giao diện dựng theo bộ thiết kế Figma của dự án, chức năng bám theo Function List F01–F24.
 
 - **Next.js 16** (App Router, Server Components, Server Actions) + **React 19** + **Tailwind CSS 4**
-- **SQLite** (better-sqlite3) chạy cùng web: không cần cài DB server. File DB tự tạo và tự nạp dữ liệu mẫu ở lần chạy đầu tiên.
+- **SQLite** (module `node:sqlite` tích hợp sẵn trong Node.js) chạy cùng web: không cần cài DB server. File DB tự tạo và tự nạp dữ liệu mẫu ở lần chạy đầu tiên.
 
 ## Chạy dự án
 
-Yêu cầu **Node.js 22 LTS** (kèm npm), xem file `.nvmrc`. Không cần cài thêm hệ quản trị CSDL.
-
-> Nên dùng đúng Node 22 LTS. Với Node quá mới (ví dụ 26), `better-sqlite3` có thể chưa có bản dựng sẵn, nên `npm install` sẽ phải tự biên dịch.
-> Khi đó máy cần Python 3 và Visual Studio Build Tools (Windows), nếu thiếu sẽ báo lỗi `gyp ERR! find Python`.
+Yêu cầu **Node.js 22.13 trở lên** (22, 24, 26… đều được) kèm npm. Không cần cài hệ quản trị CSDL, Python hay trình biên dịch C++:
+dự án dùng module SQLite có sẵn trong Node.js (`node:sqlite`).
 
 ```bash
 npm install

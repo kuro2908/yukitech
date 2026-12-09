@@ -291,7 +291,7 @@ export function getProduct(where: { slug?: string; id?: number }, includeHidden 
        FROM products p JOIN categories c ON c.id = p.category_id JOIN brands b ON b.id = p.brand_id
        WHERE ${where.slug ? "p.slug = ?" : "p.id = ?"} ${includeHidden ? "" : "AND p.is_visible = 1"}`,
     )
-    .get(where.slug ?? where.id) as (Omit<ProductDetail, "specs" | "tags" | "gallery"> & { gallery: string }) | undefined;
+    .get(where.slug ?? where.id ?? null) as (Omit<ProductDetail, "specs" | "tags" | "gallery"> & { gallery: string }) | undefined;
   if (!row) return null;
   const tags = (db.prepare("SELECT tag FROM product_tags WHERE product_id = ?").all(row.id) as { tag: string }[]).map((t) => t.tag);
   let gallery: string[] = [];

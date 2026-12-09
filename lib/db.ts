@@ -1,5 +1,5 @@
 import "server-only";
-import Database from "better-sqlite3";
+import { Db } from "./sqlite";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { seedDatabase } from "./seed";
@@ -211,28 +211,26 @@ CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
 
 declare global {
   // eslint-disable-next-line no-var
-  var __yukitechDb: Database.Database | undefined;
+  var __yukitechDb: Db | undefined;
 }
 
-function open(): Database.Database {
+function open(): Db {
   mkdirSync(path.dirname(DB_PATH), { recursive: true });
   mkdirSync(UPLOAD_DIR, { recursive: true });
-  const db = new Database(DB_PATH);
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
-  db.pragma("busy_timeout = 5000");
+  const db = new Db(DB_PATH);
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
   db.exec(SCHEMA);
   const { n } = db.prepare("SELECT COUNT(*) AS n FROM categories").get() as { n: number };
   if (n === 0) seedDatabase(db);
   return db;
 }
 
-export function getDb(): Database.Database {
+export function getDb(): Db {
   if (!globalThis.__yukitechDb) globalThis.__yukitechDb = open();
   return globalThis.__yukitechDb;
 }
 
-export function tx<T>(fn: (db: Database.Database) => T): T {
+export function tx<T>(fn: (db: Db) => T): T {
   const db = getDb();
   return db.transaction(() => fn(db))();
 }
