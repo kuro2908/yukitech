@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Design tokens lấy từ bản hi-fi Figma YUKITECH */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-primary: #006194;
+  --color-primary-hover: #00507b;
+  --color-primary-soft: #e5eeff;
+  --color-primary-tint: #eff4ff;
+  --color-ink: #0b1c30;
+  --color-muted: #3f4850;
+  --color-subtle: #707881;
+  --color-line: #dce3ec;
+  --color-outline: #bfc7d2;
+  --color-surface: #f8f9ff;
+  --color-accent: #ff6b00;
+  --color-danger: #ba1a1a;
+  --color-success: #0f9d6b;
+  --color-navy: #1e293b;
+
+  --shadow-card: 0 1px 2px rgb(11 28 48 / 0.04), 0 4px 16px rgb(11 28 48 / 0.05);
+  --shadow-pop: 0 12px 40px rgb(11 28 48 / 0.16);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  input, select, textarea {
+    @apply text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1280px] px-4 md:px-8;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-card;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold font-display transition-colors disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap;
+}
+
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-hover;
+}
+
+@utility btn-soft {
+  @apply btn bg-primary-tint text-primary hover:bg-primary-soft;
+}
+
+@utility btn-outline {
+  @apply btn border border-outline bg-white text-ink hover:border-primary hover:text-primary;
+}
+
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-primary-tint hover:text-primary;
+}
+
+@utility btn-danger {
+  @apply btn bg-danger text-white hover:bg-red-800;
+}
+
+@utility btn-sm {
+  @apply px-3.5! py-1.5! text-xs!;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-outline bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-subtle focus:border-primary focus:ring-4 focus:ring-primary/10;
+}
+
+@utility input-error {
+  @apply border-danger focus:border-danger focus:ring-danger/10;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-muted;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary;
+}
+
+@utility link {
+  @apply font-medium text-primary hover:underline;
+}
+
+@layer components {
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base th {
+    @apply bg-primary-tint px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .table-base td {
+    @apply border-t border-line px-4 py-3 align-middle;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-toast {
+  animation: toast-in 0.2s ease-out;
+}
