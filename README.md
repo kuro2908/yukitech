@@ -8,7 +8,7 @@ Giao diện dựng theo bộ thiết kế Figma của dự án, chức năng bá
 
 ## Chạy dự án
 
-Yêu cầu Node.js 20.9 trở lên.
+Yêu cầu **Node.js 22 trở lên** (kèm npm). Không cần cài thêm hệ quản trị CSDL.
 
 ```bash
 npm install
