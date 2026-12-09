@@ -8,7 +8,10 @@ Giao diện dựng theo bộ thiết kế Figma của dự án, chức năng bá
 
 ## Chạy dự án
 
-Yêu cầu **Node.js 22 trở lên** (kèm npm). Không cần cài thêm hệ quản trị CSDL.
+Yêu cầu **Node.js 22 LTS** (kèm npm), xem file `.nvmrc`. Không cần cài thêm hệ quản trị CSDL.
+
+> Nên dùng đúng Node 22 LTS. Với Node quá mới (ví dụ 26), `better-sqlite3` có thể chưa có bản dựng sẵn, nên `npm install` sẽ phải tự biên dịch.
+> Khi đó máy cần Python 3 và Visual Studio Build Tools (Windows), nếu thiếu sẽ báo lỗi `gyp ERR! find Python`.
 
 ```bash
 npm install
